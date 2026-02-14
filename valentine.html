@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Valentine Leyy 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+ margin:0;
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-family:Segoe UI;
+ background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+ overflow:hidden;
+}
+.card{
+ background:white;
+ padding:40px;
+ border-radius:25px;
+ text-align:center;
+ box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+h1{color:#ff4d6d;}
+button{
+ background:#ff4d6d;
+ color:white;
+ border:none;
+ padding:12px 20px;
+ border-radius:20px;
+ cursor:pointer;
+}
+button:hover{background:#ff1e4d;}
+.love{display:none;margin-top:20px;color:#ff4d6d;}
+.heart{
+ position:absolute;
+ color:#ff4d6d;
+ animation:fall 5s linear infinite;
+}
+@keyframes fall{
+ 0%{transform:translateY(-10vh);}
+ 100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Happy Valentine Leyy 💕</h1>
+
+<p>
+Dari Jhon untuk Leyy ❤️<br>
+Walau kita LDR,<br>
+Tuhan yang selalu jaga hubungan ini.
+</p>
+
+<button onclick="showLove()">Klik ya 😊</button>
+
+<div class="love" id="text">
+Leyy ❤️<br>
+Terima kasih sudah bertahan sejauh ini.<br>
+Jarak tidak pernah mengalahkan doa kita.<br>
+— Jhon
+</div>
+</div>
+
+<script>
+function showLove(){
+ document.getElementById("text").style.display="block";
+}
+
+function heart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(Math.random()*20+10)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,300);
+</script>
+
+</body>
+</html>
